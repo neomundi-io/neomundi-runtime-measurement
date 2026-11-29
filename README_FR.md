@@ -256,6 +256,8 @@ Ces relations soutiennent le développement de NeoMundi et n'impliquent ni certi
 
 ---
 
-**Une primitive de mesure. De multiples applications. De multiples infrastructures.**
+**Une couche de mesure.**  
+**De multiples cas d’usage.**  
+**De multiples infrastructures.**
 
 > **Votre système. Vos décisions. Notre signal de mesure.**

@@ -258,6 +258,8 @@ These relationships support NeoMundi's development and do not imply certificatio
 
 ---
 
-**One measurement primitive. Multiple applications. Multiple infrastructures.**
+**One measurement layer.**  
+**Multiple use cases.**  
+**Multiple infrastructures.**
 
 > **Your system. Your decisions. Our measurement signal.**
