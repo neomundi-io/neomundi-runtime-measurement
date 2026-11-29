@@ -4,6 +4,10 @@
 
 # NeoMundi Measurement
 
+**Measure AI behavior continuously.**
+
+The measurement infrastructure supplies traceable observations and signal provenance for downstream audit, quality and Evidence Pack workflows, starting with EU AI Act documentation.
+
 ### Turn AI behavior into measurable signals.
 
 **Know what was measured. Keep the evidence.**
@@ -21,7 +25,7 @@ This repository documents the **measurement instrument** itself: the REST and SS
 **INSTALL → TRACE → MEASURE → VERIFY → ACT**
 
 [![Measurement](https://img.shields.io/badge/Measurement-Measure-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-runtime-measurement)
-[![Integrations](https://img.shields.io/badge/Integrations-7%20frameworks-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
+[![Integrations](https://img.shields.io/badge/Integrations-Catalogue-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
 [![Station](https://img.shields.io/badge/Station-Observe-0f766e?style=flat-square)](https://github.com/neomundi-io/neomundi-station-public)
 [![Evidence](https://img.shields.io/badge/Evidence-Verify-D4A545?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway)
 [![Use cases](https://img.shields.io/badge/Use_cases-Explore-64748b?style=flat-square)](https://github.com/neomundi-io/neomundi-use-cases)

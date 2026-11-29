@@ -4,6 +4,10 @@
 
 # NeoMundi Measurement
 
+**Mesurez le comportement des IA en continu.**
+
+L'infrastructure de mesure fournit les observations traçables et la provenance des signaux qui alimentent les usages d'audit, de qualité et d'Evidence Packs, à commencer par la documentation EU AI Act.
+
 ### Transformez le comportement de l’IA en signaux mesurables.
 
 **Sachez ce qui a été mesuré. Conservez les preuves.**
@@ -21,7 +25,7 @@ Ce dépôt documente l'**instrument de mesure** lui-même : les contrats REST et
 **INSTALL → TRACE → MEASURE → VERIFY → ACT**
 
 [![Measurement](https://img.shields.io/badge/Measurement-Mesurer-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/README_FR.md)
-[![Intégrations](https://img.shields.io/badge/Int%C3%A9grations-7%20frameworks-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
+[![Intégrations](https://img.shields.io/badge/Int%C3%A9grations-Catalogue-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
 [![Station](https://img.shields.io/badge/Station-Observer-0f766e?style=flat-square)](https://github.com/neomundi-io/neomundi-station-public/blob/main/README.fr.md)
 [![Evidence](https://img.shields.io/badge/Evidence-Verifier-D4A545?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/README.fr.md)
 [![Use cases](https://img.shields.io/badge/Cas_d_usage-Explorer-64748b?style=flat-square)](https://github.com/neomundi-io/neomundi-use-cases/blob/main/README_FR.md)
