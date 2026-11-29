@@ -8,23 +8,15 @@
 **De multiples cas d’usage.**  
 **De multiples infrastructures.**
 
-**Mesurez le comportement des IA en continu.**
+### Une infrastructure indépendante de mesure de l’IA pour vos systèmes existants.
 
 L'infrastructure de mesure fournit les observations traçables et la provenance des signaux qui alimentent les usages d'audit, de qualité et d'Evidence Packs, à commencer par la documentation EU AI Act.
-
-### Transformez le comportement de l’IA en signaux mesurables.
-
-**Sachez ce qui a été mesuré. Conservez les preuves.**
-
-**Mesurez le comportement des IA en exécution et surveillez son évolution au fil des interactions instrumentées.**
 
 Utilisez les mesures REST après appel ou le proxy de génération SSE pour éclairer le pilotage de vos systèmes existants. Les politiques et leur application restent du ressort de l'application intégratrice.
 
 Ce dépôt documente l'**instrument de mesure** lui-même : les contrats REST et SSE, les signaux, leur provenance et leurs états d'indisponibilité. Un signal non mesuré n'est jamais publié comme un nombre.
 
 [Architecture produit](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md) · [Audit des capacités](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [Tous les composants](https://github.com/orgs/neomundi-io/repositories)
-
-**Une infrastructure indépendante de mesure de l’IA pour vos systèmes existants.**
 
 **INSTALL → TRACE → MEASURE → VERIFY → ACT**
 
@@ -53,7 +45,7 @@ Les statuts techniques détaillés (REST, SSE, interopérabilité, SDK, MCP) fig
 
 ## L'attacher à la pile que vous utilisez déjà
 
-**Intégrez NeoMundi à votre pile d'IA existante.** Une API de mesure. Sept intégrations. Des preuves vérifiables.
+**Intégrez NeoMundi à votre pile d'IA existante.** Une API de mesure. Des intégrations publiées. Des preuves vérifiables.
 
 Les contrats documentés ici sont ce qu'une intégration parle. Si votre application fait déjà tourner
 l'un de ces hôtes, vous n'avez pas à les parler vous-même : attachez la mesure au point d'accroche
@@ -69,6 +61,10 @@ hôte a réellement observés**.
 | SDK OpenAI Agents | [`openai-agents-neomundi`](https://pypi.org/project/openai-agents-neomundi/) | **E2** |
 | OpenTelemetry | [`otel-neomundi`](https://pypi.org/project/otel-neomundi/) | **E2** |
 | Langfuse | [`langfuse-neomundi`](https://pypi.org/project/langfuse-neomundi/) | **E2** |
+
+Le tableau liste les hôtes dont l'intégration porte le niveau de preuve **E2** ; la bibliothèque
+publie aussi des intégrations en **E1**. Le [catalogue](https://github.com/neomundi-io/neomundi-integrations/blob/main/CATALOG_FR.md)
+généré fait foi pour la liste complète et pour chaque niveau — cette page ne tient pas de décompte.
 
 **E2** est calculé, pas revendiqué : la CI ouvre un fichier de preuve sous le dossier `evidence/` de
 l'intégration et compare ses chiffres à ce que le manifeste affirme. Cela signifie des appels réels
