@@ -4,6 +4,10 @@
 
 # NeoMundi Measurement
 
+**Une couche de mesure.**  
+**De multiples cas d’usage.**  
+**De multiples infrastructures.**
+
 **Mesurez le comportement des IA en continu.**
 
 L'infrastructure de mesure fournit les observations traçables et la provenance des signaux qui alimentent les usages d'audit, de qualité et d'Evidence Packs, à commencer par la documentation EU AI Act.
