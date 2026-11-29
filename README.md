@@ -4,6 +4,10 @@
 
 # NeoMundi Measurement
 
+**One measurement layer.**  
+**Multiple use cases.**  
+**Multiple infrastructures.**
+
 **Measure AI behavior continuously.**
 
 The measurement infrastructure supplies traceable observations and signal provenance for downstream audit, quality and Evidence Pack workflows, starting with EU AI Act documentation.
