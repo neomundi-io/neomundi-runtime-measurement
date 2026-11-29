@@ -8,23 +8,15 @@
 **Multiple use cases.**  
 **Multiple infrastructures.**
 
-**Measure AI behavior continuously.**
+### Independent AI measurement infrastructure for your existing systems.
 
 The measurement infrastructure supplies traceable observations and signal provenance for downstream audit, quality and Evidence Pack workflows, starting with EU AI Act documentation.
-
-### Turn AI behavior into measurable signals.
-
-**Know what was measured. Keep the evidence.**
-
-**Measure AI behavior at runtime and monitor its evolution across instrumented interactions.**
 
 Use post-call REST measurements or the SSE generation proxy to inform operational decisions in your existing systems. Policy and enforcement remain with the integrating application.
 
 This repository documents the **measurement instrument** itself: the REST and SSE contracts, the signals, their provenance and their unavailable states. A signal that was not measured is never published as a number.
 
 [Product architecture](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md) · [Capability audit](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [All components](https://github.com/orgs/neomundi-io/repositories)
-
-**Independent AI measurement infrastructure for your existing systems.**
 
 **INSTALL → TRACE → MEASURE → VERIFY → ACT**
 
@@ -53,7 +45,7 @@ Technical capability status (REST, SSE, interoperability, SDK and MCP) is covere
 
 ## Attach it to the stack you already run
 
-**Integrate with your existing AI stack.** One measurement API. Seven integrations. Verifiable evidence.
+**Integrate with your existing AI stack.** One measurement API. Published integrations. Verifiable evidence.
 
 The contracts documented here are what an integration speaks. If your application already runs one
 of these hosts, you do not have to speak them yourself — attach the measurement at the hook the host
@@ -69,6 +61,10 @@ observed**.
 | OpenAI Agents SDK | [`openai-agents-neomundi`](https://pypi.org/project/openai-agents-neomundi/) | **E2** |
 | OpenTelemetry | [`otel-neomundi`](https://pypi.org/project/otel-neomundi/) | **E2** |
 | Langfuse | [`langfuse-neomundi`](https://pypi.org/project/langfuse-neomundi/) | **E2** |
+
+The table lists the hosts whose integration carries evidence level **E2**; the library also
+publishes integrations at **E1**. The generated [catalogue](https://github.com/neomundi-io/neomundi-integrations/blob/main/CATALOG.md)
+is the source of truth for the full list and for each level — this page does not keep a count.
 
 **E2** is computed, not claimed: CI opens a proof file under the integration's `evidence/` and
 compares its numbers to what the manifest asserts. It means real calls executed against this API and
