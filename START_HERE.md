@@ -2,7 +2,7 @@
 
 [English](START_HERE.md) · [Français](START_HERE_FR.md)
 
-[Station — Observe & Experiment](https://github.com/neomundi-io/neomundi-station-public) · [Runtime Measurement — Measure & Integrate](README.md) · [Use Cases — Applications, Pilots & Evidence](https://github.com/neomundi-io/neomundi-use-cases) · [Create an Account — ControlTower](https://controltower.neomundi.io/welcome)
+[Station — Observe & Experiment](https://github.com/neomundi-io/neomundi-station-public) · [Runtime Measurement — Measure & Integrate](README.md) · [Use Cases — Applications, Pilots & Evidence](https://github.com/neomundi-io/neomundi-use-cases) · [Get an API key — 500 free observations](https://controltower.neomundi.io/welcome)
 
 [NeoMundi GitHub organization](https://github.com/neomundi-io)
 
