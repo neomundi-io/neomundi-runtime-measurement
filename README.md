@@ -4,6 +4,8 @@
 
 # NeoMundi Measurement
 
+**[Get an API key — 500 free observations](https://controltower.neomundi.io/welcome)**
+
 **One measurement layer.**  
 **Multiple use cases.**  
 **Multiple infrastructures.**
@@ -27,7 +29,7 @@ This repository documents the **measurement instrument** itself: the REST and SS
 [![Evidence](https://img.shields.io/badge/Evidence-Verify-D4A545?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway)
 [![Use cases](https://img.shields.io/badge/Use_cases-Explore-64748b?style=flat-square)](https://github.com/neomundi-io/neomundi-use-cases)
 
-**[Get your first measurement](QUICKSTART.md)** · **[Explore use cases](https://github.com/neomundi-io/neomundi-use-cases)** · **[Create an account](https://controltower.neomundi.io/welcome)**
+**[Get your first measurement](QUICKSTART.md)** · **[Explore use cases](https://github.com/neomundi-io/neomundi-use-cases)**
 
 **[neomundi.io](https://neomundi.io/)**
 
