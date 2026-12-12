@@ -4,34 +4,11 @@
 
 # NeoMundi Measurement
 
-**[Get an API key — 500 free observations](https://controltower.neomundi.io/welcome)**
+Measure an existing AI execution with REST or follow signals during generation with SSE.
 
-**One measurement layer.**  
-**Multiple use cases.**  
-**Multiple infrastructures.**
+[![Get an API key — 500 free observations](https://img.shields.io/static/v1?label=API&message=500%20free%20observations&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
 
-### Independent AI measurement infrastructure for your existing systems.
-
-The measurement infrastructure supplies traceable observations and signal provenance for downstream audit, quality and Evidence Pack workflows, starting with EU AI Act documentation.
-
-Use post-call REST measurements or the SSE generation proxy to inform operational decisions in your existing systems. Policy and enforcement remain with the integrating application.
-
-This repository documents the **measurement instrument** itself: the REST and SSE contracts, the signals, their provenance and their unavailable states. A signal that was not measured is never published as a number.
-
-[Product architecture](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md) · [Capability audit](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [All components](https://github.com/orgs/neomundi-io/repositories)
-
-**INSTALL → TRACE → MEASURE → VERIFY → ACT**
-
-[![EU AI Act Evidence Pack](https://img.shields.io/badge/EU_AI_Act-Evidence_Pack_demonstration-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)
-[![Measurement](https://img.shields.io/badge/Measurement-Measure-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-runtime-measurement)
-[![Integrations](https://img.shields.io/badge/Integrations-Catalogue-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
-[![Station](https://img.shields.io/badge/Station-Observe-0f766e?style=flat-square)](https://github.com/neomundi-io/neomundi-station-public)
-[![Evidence](https://img.shields.io/badge/Evidence-Verify-D4A545?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway)
-[![Use cases](https://img.shields.io/badge/Use_cases-Explore-64748b?style=flat-square)](https://github.com/neomundi-io/neomundi-use-cases)
-
-**[Get your first measurement](QUICKSTART.md)** · **[Explore use cases](https://github.com/neomundi-io/neomundi-use-cases)**
-
-**[neomundi.io](https://neomundi.io/)**
+[First measurement](QUICKSTART.md) · [Choose a path](START_HERE.md) · [Use cases](https://github.com/neomundi-io/neomundi-use-cases)
 
 </div>
 
