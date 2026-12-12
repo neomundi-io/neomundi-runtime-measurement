@@ -4,6 +4,8 @@
 
 # NeoMundi Measurement
 
+**[Créer une clé API — 500 observations offertes](https://controltower.neomundi.io/welcome)**
+
 **Une couche de mesure.**  
 **De multiples cas d’usage.**  
 **De multiples infrastructures.**
@@ -27,7 +29,7 @@ Ce dépôt documente l'**instrument de mesure** lui-même : les contrats REST et
 [![Evidence](https://img.shields.io/badge/Evidence-Verifier-D4A545?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/README.fr.md)
 [![Use cases](https://img.shields.io/badge/Cas_d_usage-Explorer-64748b?style=flat-square)](https://github.com/neomundi-io/neomundi-use-cases/blob/main/README_FR.md)
 
-**[Obtenir une première mesure](QUICKSTART.md)** · **[Explorer les cas d’usage](https://github.com/neomundi-io/neomundi-use-cases/blob/main/README_FR.md)** · **[Créer un compte](https://controltower.neomundi.io/welcome)**
+**[Obtenir une première mesure](QUICKSTART.md)** · **[Explorer les cas d’usage](https://github.com/neomundi-io/neomundi-use-cases/blob/main/README_FR.md)**
 
 **[neomundi.io](https://neomundi.io/)**
 
