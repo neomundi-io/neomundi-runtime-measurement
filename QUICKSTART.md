@@ -8,7 +8,7 @@ Measure an AI execution you already produced, then optionally retrieve its porta
 
 ## Before you start
 
-You need a NeoMundi API key and a prompt/response pair you are authorized to submit. This REST path does **not** require a provider API key and does not ask NeoMundi to generate an answer.
+[Create an account and verify your email](https://controltower.neomundi.io/welcome) to get a self-service NeoMundi API key with **500 free observations**. Use a prompt/response pair you are authorized to submit. This REST path does **not** require a provider API key and does not ask NeoMundi to generate an answer.
 
 Do not put credentials or unrelated personal data in the prompt or response. Review [Data and confidentiality](https://github.com/neomundi-io/neomundi-io-data-protection).
 
