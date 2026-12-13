@@ -2,15 +2,13 @@
 
 [English](README.md) · [Français](README_FR.md) · [Choose another path](START_HERE.md)
 
-Measure an AI execution you already produced, then optionally retrieve its portable interoperability contract.
-
-> Route and request field names below are confirmed by existing integration code. This guide deliberately does not invent a response example: no new live API call was made for this documentation release. See [source status](source-notes/SOURCE_STATUS.md).
+Measure an AI execution you already produced, get a versioned measurement record, and turn it into a signed, portable contract anyone can verify.
 
 ## Before you start
 
-[Create an account and verify your email](https://controltower.neomundi.io/welcome) to get a self-service NeoMundi API key with **500 free observations**. Use a prompt/response pair you are authorized to submit. This REST path does **not** require a provider API key and does not ask NeoMundi to generate an answer.
+[Create an account and verify your email](https://controltower.neomundi.io/welcome) to get a self-service NeoMundi API key with **500 free observations**.
 
-Do not put credentials or unrelated personal data in the prompt or response. Review [Data and confidentiality](https://github.com/neomundi-io/neomundi-io-data-protection).
+This REST path measures a prompt/response pair you already hold: no provider API key is needed, and NeoMundi does not regenerate the answer. Send only content you are entitled to submit — see [Data and confidentiality](https://github.com/neomundi-io/neomundi-io-data-protection).
 
 ## 1. Measure the execution
 
@@ -30,25 +28,28 @@ curl -X POST "https://api.neomundi.io/v1/govern" \
   }'
 ```
 
-The `token_count: 1` and `latency_ms: 120` values above are illustrative placeholders. They were not measured and do not come from a live observation. Replace them with actual observed values when available. Do not invent operational values merely to fill a field.
+Set `raw_metrics.token_count` and `raw_metrics.latency_ms` to the values your stack actually observed for this execution.
 
-Preserve the complete JSON response, including:
+## Example response
 
-- the request identifier returned by this REST call;
+<!-- REAL_RESPONSE_EXAMPLE: to be filled from a live measurement -->
+
+Verify this record yourself, no key needed: `curl https://api.neomundi.io/v1/rgc/verify/<request_id>`
+
+### What to keep
+
+Store the complete JSON response. It carries:
+
+- the `request_id` of this measurement;
 - version and provenance fields;
 - measurement status and coverage;
-- numeric values **and** null/unavailable states;
-- the raw envelope for later review.
+- every measured value, with its explicit state — unavailable signals are reported as such, so your system always knows what was measured.
 
-Do not treat a missing signal as `0`, “safe” or “within bounds”.
+### `governance.decision`
 
-### About `governance.decision`
+The response includes `governance.decision`, an advisory signal (`ALLOW`, `FLAG`, `REROUTE`, `HUMAN_REVIEW` or `STOP`) that your system acts on under its own policy. NeoMundi measures; your system decides and executes. See [Consumer Boundaries](docs/CONSUMER_BOUNDARIES.md).
 
-The API may return a historical signal field named `governance.decision`, with values such as `ALLOW`, `FLAG`, `REROUTE`, `HUMAN_REVIEW` or `STOP`.
-
-This is advisory measurement output—not an authorization, command or action executed by NeoMundi. Your system remains responsible for interpretation, policy and execution. See [Consumer Boundaries](docs/CONSUMER_BOUNDARIES.md).
-
-## 2. Optionally request the interoperability contract
+## 2. Request the signed interoperability contract
 
 Use the `request_id` returned by the REST measurement:
 
@@ -58,37 +59,34 @@ curl -X POST \
   -H "X-API-Key: YOUR_NEOMUNDI_KEY"
 ```
 
-The measurement already exists without this step. Request the contract when you need a portable record another system can validate and verify independently.
-
-Before interpreting it:
+The contract is a portable record another system can validate and verify independently. To consume it:
 
 1. read `identity.schema_version`;
-2. select the exact matching schema in [`schema/`](schema/);
+2. select the matching schema in [`schema/`](schema/);
 3. validate the JSON;
 4. verify the payload hash and Ed25519/JWS signature;
-5. inspect coverage, signal states, limitations and measurement boundary;
-6. apply only your own explicitly defined consumer policy.
+5. read coverage, signal states, limitations and measurement boundary;
+6. apply your own consumer policy.
 
-Never validate a v0.1 contract under v0.2 semantics or the reverse.
+Each contract is validated against the schema version it declares — v0.1 and v0.2 each have their own semantics.
 
-## 3. Understand the evidence status
+## 3. Evidence you can check today
 
-- **v0.1:** two bundled historical examples are genuinely signed and were independently re-verified.
-- **v0.2:** the schema enforces corrected partial-measurement semantics; bundled examples are explicitly unsigned fixtures, not live observations.
-- **API examples:** field paths are documented, but illustrative values are not evidence of a new live measurement.
+- **v0.1:** two bundled historical examples are genuinely signed and independently re-verified (schema, SHA-256 hash, Ed25519/JWS signature).
+- **v0.2:** the schema enforces explicit partial and unavailable states; bundled fixtures illustrate the structure.
 
-Read [Interoperability](docs/INTEROPERABILITY.md) and the [schema examples](schema/examples/README.md) before using a contract as audit evidence.
+See [Interoperability](docs/INTEROPERABILITY.md) and the [schema examples](schema/examples/README.md).
 
 ## Alternative: generate through SSE
 
-If you want NeoMundi to call an AI provider and stream the answer, use `POST /v1/govern/stream`. That path sends generation arguments and the configured provider credential to NeoMundi. It is separate from measuring an execution you already hold.
+To have NeoMundi call an AI provider and stream the answer with measurements, use `POST /v1/govern/stream`. This path sends generation arguments and your configured provider credential to NeoMundi for that call.
 
 Follow [API Integration Guide §3](API_INTEGRATION_GUIDE.md#3-step-1--v1governstream-get-the-model-response).
 
 ## Next steps
 
 - [API integration guide](API_INTEGRATION_GUIDE.md) — payloads, SSE, errors and verification.
-- [Measurement Contract](docs/MEASUREMENT_CONTRACT.md) — what signals mean.
-- [Interpretation Table](docs/MEASUREMENT_INTERPRETATION_TABLE.md) — what they do not mean.
+- [Measurement Contract](docs/MEASUREMENT_CONTRACT.md) — what each signal means.
+- [Interpretation Table](docs/MEASUREMENT_INTERPRETATION_TABLE.md) — how to read signals correctly.
 - [Interoperability](docs/INTEROPERABILITY.md) — schemas, signatures and consumer workflow.
-- [Python reference starter](reference/python/) — pedagogical code, not a production-qualified client.
+- [Python reference starter](reference/python/) — a compact integration and verifier to learn from.

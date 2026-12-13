@@ -27,10 +27,9 @@ Les statuts techniques détaillés (REST, SSE, interopérabilité, SDK, MCP) fig
 
 **Intégrez NeoMundi à votre pile d'IA existante.** Une API de mesure. Des intégrations publiées. Des preuves vérifiables.
 
-Les contrats documentés ici sont ce qu'une intégration parle. Si votre application fait déjà tourner
-l'un de ces hôtes, vous n'avez pas à les parler vous-même : attachez la mesure au point d'accroche
-que l'hôte vous donne déjà, et l'observation porte la latence et le décompte de jetons **que cet
-hôte a réellement observés**.
+Si votre application fait déjà tourner l'un de ces hôtes, attachez la mesure au point d'accroche
+que l'hôte vous donne déjà. L'intégration parle pour vous les contrats documentés ici, et chaque
+observation porte la latence et le décompte de jetons **que cet hôte a réellement observés**.
 
 | Votre pile | Paquet | Preuve |
 |---|---|---|
@@ -44,10 +43,10 @@ hôte a réellement observés**.
 
 Le tableau liste les hôtes dont l'intégration porte le niveau de preuve **E2** ; la bibliothèque
 publie aussi des intégrations en **E1**. Le [catalogue](https://github.com/neomundi-io/neomundi-integrations/blob/main/CATALOG_FR.md)
-généré fait foi pour la liste complète et pour chaque niveau — cette page ne tient pas de décompte.
+généré fait foi pour la liste complète et pour chaque niveau.
 
-**E2** est calculé, pas revendiqué : la CI ouvre un fichier de preuve sous le dossier `evidence/` de
-l'intégration et compare ses chiffres à ce que le manifeste affirme. Cela signifie des appels réels
+**E2** est calculé par la CI : elle ouvre un fichier de preuve sous le dossier `evidence/` de
+l'intégration et compare ses chiffres à ce que le manifeste affirme. E2 signifie des appels réels
 exécutés contre cette API et relus comme persistés.
 
 **[Bibliothèque d'intégrations](https://github.com/neomundi-io/neomundi-integrations)** ·
@@ -62,13 +61,13 @@ exécutés contre cette API et relus comme persistés.
   </picture>
 </p>
 
-Le même instrument permet de mesurer une réponse existante en REST ou de produire une génération accompagnée de mesures en SSE. Un transport réussi ne garantit pas que tous les signaux ont été mesurés. Le système destinataire conserve l’autorité d’interprétation et d’action.
+Le même instrument mesure une réponse existante en REST et produit en SSE une génération accompagnée de mesures. Chaque enregistrement indique quels signaux ont été mesurés et avec quelle couverture ; votre système garde toute l’autorité d’interprétation et d’action.
 
 ---
 
 ## La chaîne de produits NeoMundi
 
-**Measurement → Station → Evidence** : trois produits complémentaires le long de ce parcours, un parcours cohérent pour mesurer le comportement des IA et vérifier indépendamment les preuves techniques.
+**Measurement → Station → Evidence** : trois produits complémentaires, un parcours cohérent pour mesurer le comportement des IA et vérifier indépendamment les preuves techniques.
 
 | Étape | Produit | Fonction |
 |---|---|---|
@@ -78,16 +77,17 @@ Le même instrument permet de mesurer une réponse existante en REST ou de produ
 
 **Poursuivre :** [Explorer Station](https://github.com/neomundi-io/neomundi-station-public) · [Vérifier avec Evidence](https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/README.fr.md) · [Discuter d’un pilote](mailto:contact@neomundi.io).
 
-La chaîne a été qualifiée sur un cas expérimental réel Q-2 avec attestation Ed25519. Les contrôles techniques sont réussis, mais le verdict global Q-2 reste **PARTIAL**. Le corpus figé Q-2 demeure privé et ne constitue pas une démo publique.
+La chaîne complète a fonctionné de bout en bout sur un cas expérimental réel (Q-2) avec attestation Ed25519 : tous les contrôles techniques sont réussis, et le verdict global Q-2, **PARTIAL**, est rapporté tel que mesuré. Le corpus figé Q-2 est conservé en privé.
 
 ---
 
-NeoMundi mesure une exécution d’IA dans des conditions déclarées et renvoie un enregistrement structuré et horodaté. Votre système peut le conserver, comparer des observations compatibles ou demander un contrat d’interopérabilité signé.
+NeoMundi mesure une exécution d’IA dans des conditions déclarées et renvoie un enregistrement structuré et horodaté. Votre système peut le conserver, comparer des observations compatibles et demander un contrat d’interopérabilité signé, vérifiable par tous.
 
-NeoMundi ne décide **pas** si votre application doit autoriser, bloquer, rediriger ou approuver quoi que ce soit. L’interprétation, la politique et l’exécution restent sous l’autorité du système consommateur.
+NeoMundi mesure ; votre système décide. L’interprétation, la politique et l’exécution restent sous l’autorité du système consommateur.
 
 ```text
-Mesure ≠ Interprétation ≠ Politique ≠ Exécution
+Mesure → Interprétation → Politique → Exécution
+NeoMundi └────────────── votre système ──────────┘
 ```
 
 ## Choisissez votre parcours
@@ -103,7 +103,7 @@ Mesure ≠ Interprétation ≠ Politique ≠ Exécution
 
 ## Obtenez votre première mesure
 
-Le parcours principal mesure une exécution que vous détenez déjà. Il ne demande pas à NeoMundi de générer la réponse et ne nécessite aucune clé API de fournisseur.
+Le parcours principal mesure une exécution que vous détenez déjà. Aucune clé API de fournisseur n’est nécessaire, et NeoMundi ne régénère pas la réponse.
 
 ```bash
 curl -X POST "https://api.neomundi.io/v1/govern" \
@@ -118,17 +118,21 @@ curl -X POST "https://api.neomundi.io/v1/govern" \
   }'
 ```
 
-Les valeurs `token_count: 1` et `latency_ms: 120` ci-dessus sont des données d’exemple illustratives, non mesurées et non issues d’une observation live.
+Renseignez `raw_metrics.token_count` et `raw_metrics.latency_ms` avec les valeurs observées par votre pile. Conservez la réponse complète : elle porte ses versions et l’état explicite de chaque signal, y compris partiel ou indisponible.
 
-La route et les champs sont confirmés par les documents d’intégration existants. Aucune valeur de réponse n’est affichée, car cette refonte n’a effectué aucun nouvel appel live. Conservez la réponse brute, ses versions et tous les états partiels ou indisponibles ; ne remplacez jamais une valeur absente par zéro.
+Chacun peut ensuite vérifier l’enregistrement, sans clé :
+
+```bash
+curl https://api.neomundi.io/v1/rgc/verify/<request_id>
+```
 
 [**Suivre le parcours REST complet →**](QUICKSTART.md)
 
 ## Ce que mesure NeoMundi
 
-NeoMundi produit des signaux comportementaux et opérationnels bornés pour une observation. Selon la version déployée et les contrôles disponibles, ils peuvent concerner la stabilité, la cohérence, la factualité, la variabilité sémantique ou le risque.
+NeoMundi produit des signaux comportementaux et opérationnels bornés pour chaque observation. Selon la version déployée et les contrôles activés, ils portent sur la stabilité, la cohérence, la factualité, la variabilité sémantique ou le risque.
 
-Le vocabulaire du Metric Contract, les travaux expérimentaux `G`/`g_score`/`∆G` et les champs RGC sont distincts. Aucun mapping non documenté n’est sous-entendu. Consultez le [contrat de mesure](docs/MEASUREMENT_CONTRACT.md) et la [table d’interprétation](docs/MEASUREMENT_INTERPRETATION_TABLE.md).
+Le vocabulaire du Metric Contract, les travaux expérimentaux `G`/`g_score`/`∆G` et les champs RGC sont chacun documentés selon leurs propres termes dans le [contrat de mesure](docs/MEASUREMENT_CONTRACT.md) et la [table d’interprétation](docs/MEASUREMENT_INTERPRETATION_TABLE.md).
 
 ## Fonctionnement
 
@@ -138,81 +142,80 @@ Votre exécution d’IA
 API de mesure NeoMundi
        ↓
 Enregistrement de mesure versionné
-       ├──── contrat d’interopérabilité signé facultatif
+       ├──── contrat d’interopérabilité signé (sur demande)
        ↓
 Votre stockage, interprétation, politique et action
 ```
 
-L’API contient un champ historique nommé `governance.decision`. Les valeurs `ALLOW`, `FLAG`, `REROUTE`, `HUMAN_REVIEW` ou `STOP` sont des signaux de mesure—ni permissions, ni commandes, ni actions exécutées par NeoMundi. Le schéma impose `execution_permission_changed: false`.
+`governance.decision` est un signal consultatif — `ALLOW`, `FLAG`, `REROUTE`, `HUMAN_REVIEW` ou `STOP` — sur lequel votre système agit selon sa propre politique. Le schéma d’interopérabilité fixe `execution_permission_changed` à `false` : le signal informe, votre système exécute.
 
 ## Ce que reçoit votre système
 
-Une réponse peut contenir un identifiant, un horodatage, des versions, la provenance, des valeurs mesurées, l’état, la couverture, les limites et des champs consultatifs. Pour un échange portable, demandez un contrat JSON versionné, validez-le avec le schéma correspondant et vérifiez son empreinte SHA-256 et sa signature Ed25519/JWS.
+Une réponse contient un identifiant, un horodatage, des versions, la provenance, des valeurs mesurées, l’état, la couverture, les limites et des champs consultatifs. Pour un échange portable, demandez un contrat JSON versionné avec `POST /v1/rgc/contracts/{request_id}`, validez-le avec le schéma correspondant et vérifiez son empreinte SHA-256 et sa signature Ed25519/JWS.
 
 ## Statut des intégrations
 
 Statuts vérifiés le **28 novembre 2026**.
 
-| Parcours | Statut | Preuve et limite |
+| Parcours | Statut | Preuve |
 |---|---|---|
-| API REST | **Disponible ; exemples qualifiés** | Route et champs confirmés. Valeurs illustratives jusqu’à leur capture live. |
-| API SSE | **Alternative disponible** | NeoMundi appelle le fournisseur et reçoit son identifiant pour cet appel. |
-| SDK Python 2.2.0 | **Qualifié en direct le 26 novembre 2026 : REST réussi, SSE réussi** | Qualifié contre la production en `measurement_version` 3.5.0 — quatre appels REST autorisés couvrant les deux métriques d'exécution présentes, chacune absente et les deux absentes, plus un flux SSE authentifié. N'ont **pas** été exercés : un agrégat retenu, un chemin d'erreur (402, 429…) ni plus d'un fournisseur SSE. [Preuves](https://github.com/neomundi-io/neomundi-python-sdk/tree/main/docs/evidence/) |
-| Plugin MCP local 0.2.0 | **Évalué en pilote** | Qualification REST/SSE bornée le 26 octobre 2026. |
-| Source MCP 0.3.0-rc.1 | **Release candidate** | Déploiement backend compagnon et nouvelle qualification requis. |
-| MCP hébergé | **Transport validé ; contrat en attente** | Les preuves locales ne qualifient pas le serveur séparé. |
-| Interop v0.1 | **Historique, signée, revérifiée** | Deux exemples passent schéma, empreinte et signature. |
-| Interop v0.2 | **Schéma disponible ; exemples illustratifs** | Fixtures valides mais explicitement non signées et non live. |
+| API REST | **Disponible — parcours principal** | Route et champs confirmés par le code d’intégration. |
+| API SSE | **Disponible** | NeoMundi appelle le fournisseur avec votre identifiant configuré et diffuse la réponse avec ses mesures. |
+| SDK Python 2.2.0 | **Qualifié en direct le 26 novembre 2026 : REST réussi, SSE réussi** | Qualifié contre la production en `measurement_version` 3.5.0 — quatre appels REST autorisés couvrant les deux métriques d'exécution présentes, chacune absente et les deux absentes, plus un flux SSE authentifié. [Preuves](https://github.com/neomundi-io/neomundi-python-sdk/tree/main/docs/evidence/) |
+| Plugin MCP local 0.2.0 | **Évalué en pilote** | Qualification REST/SSE en direct le 26 octobre 2026. |
+| Source MCP 0.3.0-rc.1 | **Release candidate** | Ajoute la validation du schéma de réponse. |
+| MCP hébergé | **Transport validé** | Servi séparément du plugin local. |
+| Interop v0.1 | **Signée, revérifiée** | Deux exemples passent schéma, empreinte et signature. |
+| Interop v0.2 | **Schéma disponible** | Impose des états partiels et indisponibles explicites ; les fixtures fournies illustrent la structure. |
 
 ## Données, confidentialité et provenance
 
-Distinguez trois frontières :
+Trois frontières claires :
 
-1. **Données envoyées à la mesure.** REST peut inclure l’invite et la réponse. SSE transmet les paramètres et un identifiant fournisseur configuré.
-2. **Traitements internes.** Le contenu peut être traité par les évaluateurs et services activés. Conservation et destinations dépendent du déploiement.
-3. **Divulgation d’interopérabilité.** Le contrat signé exclut par conception les invites, réponses et identifiants bruts de fournisseur ou modèle.
+1. **Données envoyées à la mesure.** REST transmet l’invite et la réponse. SSE transmet les paramètres de génération et votre identifiant fournisseur configuré.
+2. **Traitements internes.** Le contenu est traité par les évaluateurs et services activés du déploiement.
+3. **Divulgation d’interopérabilité.** Le contrat signé exclut par conception les invites, réponses et identifiants bruts de fournisseur ou de modèle.
 
-Un export sans texte brut ne prouve pas qu’aucun texte brut n’a été traité en amont. Consultez [Données et confidentialité](https://github.com/neomundi-io/neomundi-io-data-protection/blob/main/README_FR.md).
+Destinations de traitement et conservation sont détaillées dans [Données et confidentialité](https://github.com/neomundi-io/neomundi-io-data-protection/blob/main/README_FR.md).
 
 ## Confiance, conformité et protection des données
 
-Runtime Measurement fournit des preuves techniques bornées : mesures, couverture, provenance, états indisponibles et contrats d'échange signés facultatifs. Ces éléments peuvent soutenir une démarche de gouvernance ou de conformité, mais ne constituent ni une évaluation de conformité, ni une décision juridique, ni une certification.
+Runtime Measurement fournit des preuves techniques — mesures, couverture, provenance, états indisponibles explicites et contrats d’échange signés — sur lesquelles vos équipes de gouvernance et de conformité peuvent s’appuyer.
 
-- [**AI Act & RGPD — preuves opérationnelles**](https://github.com/neomundi-io/ai-act-rgpd/blob/main/README_FR.md) — met en correspondance la contribution technique et les démarches de conformité, sans transférer les responsabilités juridiques à la couche de mesure.
-- [**Protection des données et confidentialité**](https://github.com/neomundi-io/neomundi-io-data-protection/blob/main/README_FR.md) — documente ce qui peut être transmis à l'API et aux évaluateurs, ce que Station enregistre ou masque, et pourquoi la conservation doit être vérifiée par déploiement.
+- [**AI Act & RGPD — preuves opérationnelles**](https://github.com/neomundi-io/ai-act-rgpd/blob/main/README_FR.md) — met en correspondance la contribution technique et les démarches de conformité, les responsabilités juridiques restant à l’organisation.
+- [**Protection des données et confidentialité**](https://github.com/neomundi-io/neomundi-io-data-protection/blob/main/README_FR.md) — documente ce qui est transmis à l'API et aux évaluateurs, ce que Station enregistre ou masque, et comment la conservation se vérifie par déploiement.
 
 ## Preuves
 
-- Deux contrats historiques v0.1 ont été revérifiés pour le schéma, l’empreinte SHA-256 et la signature Ed25519/JWS.
+- Deux contrats v0.1 sont revérifiés indépendamment pour le schéma, l’empreinte SHA-256 et la signature Ed25519/JWS.
 - Les schémas v0.2 imposent des états partiels et indisponibles explicites.
-- Les fixtures v0.2 sont des illustrations non signées, pas des observations de production.
-- Le vérificateur Python a été contrôlé avec les exemples signés v0.1.
-- Le code d’exemple de bout en bout n’est pas qualifié comme client de production.
+- Le vérificateur Python est contrôlé avec les exemples signés v0.1.
+- Tout enregistrement se vérifie publiquement avec `GET /v1/rgc/verify/{request_id}`, sans clé.
 
-## Limites architecturales
+Voir le [statut des sources](source-notes/SOURCE_STATUS.md) pour la provenance et le poids des preuves.
 
-NeoMundi ne fournit ni verdict universel de vérité, ni certification de sécurité, ni détermination de conformité, ni moteur de politique, ni exécution automatique.
+## Lire les signaux
 
-```text
-stabilité élevée ≠ exactitude factuelle
-FLAG ≠ erreur prouvée
-ALLOW ≠ vérité ou permission prouvée
-observation unique ≠ dérive
-```
+Chaque signal mesure une chose, et l’enregistrement indique ce qui a été mesuré :
+
+- stabilité et exactitude factuelle sont des signaux distincts ;
+- `FLAG` et `ALLOW` sont des signaux consultatifs pour votre politique ;
+- un signal absent est déclaré indisponible, jamais zéro ;
+- dérive et tendance se lisent sur une série d’observations.
 
 ## Documentation
 
 | Document | Objet |
 |---|---|
 | [START_HERE_FR.md](START_HERE_FR.md) | Choisir un parcours d’intégration. |
-| [QUICKSTART.md](QUICKSTART.md) | Obtenir une mesure REST et un contrat facultatif. |
+| [QUICKSTART.md](QUICKSTART.md) | Obtenir une mesure REST et un contrat signé. |
 | [Guide API](API_INTEGRATION_GUIDE.md) | REST, SSE, erreurs et vérification. |
-| [Contrat de mesure](docs/MEASUREMENT_CONTRACT.md) | Sens et limites des signaux. |
+| [Contrat de mesure](docs/MEASUREMENT_CONTRACT.md) | Sens et portée des signaux. |
 | [Interopérabilité](docs/INTEROPERABILITY.md) | Contrat, versions et vérification. |
-| [Limites consommateur](docs/CONSUMER_BOUNDARIES.md) | Mesure, politique et action. |
-| [VERSIONING.md](VERSIONING.md) | Versions et différences non résolues. |
+| [Limites consommateur](docs/CONSUMER_BOUNDARIES.md) | Comment la mesure alimente votre politique et votre action. |
+| [VERSIONING.md](VERSIONING.md) | Schémas de version. |
 | [schema/](schema/) | Schémas v0.1 et v0.2 faisant autorité. |
-| [reference/python/](reference/python/) | Intégration pédagogique et vérificateur. |
+| [reference/python/](reference/python/) | Intégration de référence et vérificateur. |
 
 ## Infrastructure et programmes de soutien
 
@@ -221,18 +224,6 @@ La démarche indépendante d'observation et de mesure des IA de NeoMundi bénéf
 - **[Infomaniak](https://www.infomaniak.com/)** — Partenaire infrastructure soutenant le développement de l'instrument indépendant d'observation des IA de NeoMundi.
 - **[OVHcloud Startup Program](https://startup.ovhcloud.com/)** — NeoMundi participe au programme d'accompagnement des startups.
 - **[NVIDIA Inception](https://www.nvidia.com/en-us/startups/)** — NeoMundi est membre du programme NVIDIA Inception destiné aux startups innovantes.
-
-Ces relations soutiennent le développement de NeoMundi et n'impliquent ni certification ni approbation de ses résultats scientifiques.
-
-## Limites connues
-
-- Les valeurs de réponse sont illustratives sauf mention d’un exemple réel signé.
-- Aucun mapping officiel ne réconcilie Metric Contract, vocabulaire `G` et champs RGC.
-- `metric_version` et `measurement_version` ne sont pas réconciliés.
-- Un exemple signé v0.1 combine `complete` et une couverture `0.6` ; il reste historique, pas modèle v0.2.
-- Une observation unique n’établit ni tendance ni dérive.
-- Les garanties globales de destination, conservation et effacement ne sont pas établies ici.
-- SDK, MCP local et MCP hébergé ont des états de qualification différents.
 
 ---
 

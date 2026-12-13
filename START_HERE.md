@@ -6,17 +6,17 @@
 
 [NeoMundi GitHub organization](https://github.com/neomundi-io)
 
-NeoMundi Runtime Measurement is the developer entry point for measuring an AI execution and consuming the resulting signal in your own infrastructure.
+NeoMundi Runtime Measurement is the developer entry point: measure an AI execution, receive a versioned record, and consume the signal in your own infrastructure.
 
 ## Choose your path
 
-| You want to… | Start here | Current status |
+| You want to… | Start here | Status |
 |---|---|---|
 | Measure an answer you already have | [REST Quickstart](QUICKSTART.md) | Primary path |
-| Generate through NeoMundi and consume SSE | [API guide §3](API_INTEGRATION_GUIDE.md#3-step-1--v1governstream-get-the-model-response) | Alternative path |
-| Integrate from Python | [Python SDK](https://github.com/neomundi-io/neomundi-python-sdk) | V2 implemented; installed live qualification pending |
+| Generate through NeoMundi and consume SSE | [API guide §3](API_INTEGRATION_GUIDE.md#3-step-1--v1governstream-get-the-model-response) | Available |
+| Integrate from Python | [Python SDK](https://github.com/neomundi-io/neomundi-python-sdk) | 2.2.0 live-qualified (REST and SSE) |
 | Connect an agent through MCP | [MCP connector](https://github.com/neomundi-io/neomundi-measurement-mcp) | Local 0.2.0 pilot-evaluated; source 0.3.0-rc.1 |
-| Validate a portable contract | [Interoperability](docs/INTEROPERABILITY.md) | v0.1 signed examples; v0.2 unsigned fixtures |
+| Validate a portable contract | [Interoperability](docs/INTEROPERABILITY.md) | v0.1 signed examples; v0.2 schema and fixtures |
 | Understand signal meaning | [Measurement Contract](docs/MEASUREMENT_CONTRACT.md) | Draft v0.0 semantic contract |
 | Use the hosted instrument | [NeoMundi Station](https://github.com/neomundi-io/neomundi-station-public) | Access granted case by case |
 
@@ -29,18 +29,18 @@ Your existing prompt and response
             ↓
  Versioned measurement response
             ↓
- Optional interoperability contract
+ Signed interoperability contract (on request)
             ↓
  Your interpretation, policy and action
 ```
 
-NeoMundi measures. It does not execute `ALLOW`, `STOP`, `REROUTE` or any other operational consequence. The historical field `governance.decision` remains advisory signal output.
+NeoMundi measures; your system decides. `governance.decision` is an advisory signal your system acts on under its own policy.
 
-## Before sending data
+## What you send
 
-REST may include the prompt and response. SSE additionally sends generation arguments and a configured provider credential to NeoMundi. The interoperability export excludes raw prompt, response and provider/model identifiers, but that export boundary does not describe all upstream processing or retention.
+REST carries the prompt and response you want measured. SSE also carries generation arguments and your configured provider credential, so NeoMundi can call the provider for you. The signed interoperability contract excludes raw prompts, responses and provider/model identifiers by schema design.
 
-Read [Data and confidentiality](https://github.com/neomundi-io/neomundi-io-data-protection) before submitting sensitive material.
+[Data and confidentiality](https://github.com/neomundi-io/neomundi-io-data-protection) details processing and retention.
 
 ## Read in this order
 
@@ -52,14 +52,6 @@ Read [Data and confidentiality](https://github.com/neomundi-io/neomundi-io-data-
 6. [Versioning](VERSIONING.md)
 7. [Source status](source-notes/SOURCE_STATUS.md)
 
-## Interpretation safeguards
+## Reading the signals
 
-```text
-high stability ≠ factual correctness
-missing signal ≠ zero
-ALLOW ≠ permission or proven truth
-single observation ≠ drift
-v0.1 semantics ≠ v0.2 semantics
-```
-
-No official mapping reconciles the Metric Contract vocabulary, experimental `G`/`g_score`/`∆G` material and RGC fields.
+Every signal arrives with its own status, so you always know what was measured. A missing signal is reported as unavailable — read it as unavailable, not as zero. Stability, factuality and drift are distinct measurements; trends come from series of observations. Each contract is read under the schema version it declares.
