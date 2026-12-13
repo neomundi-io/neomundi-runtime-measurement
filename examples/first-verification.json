@@ -1,0 +1,16 @@
+{
+  "valid": true,
+  "request_id": "2be2e954-0684-4311-8a90-42b79920b57b",
+  "verified_against": "stored_signed_payload",
+  "stored_payload": "available",
+  "canonicalization": "sorted-json-utf8",
+  "hash_algorithm": "sha256",
+  "key_id": "neomundi-rgc-2026-01",
+  "payload_hash": "3bb3be69a0eba473a9d093d4e1585fe7fcb3bfbd53cfd5cff01156ae8ae80970",
+  "measurement_version_at_emission": "3.8.0",
+  "payload_hash_match": true,
+  "signature_valid": true,
+  "reprojection_matches_current_code": true,
+  "reprojection_status": "match",
+  "verified_at": "2026-12-13T22:18:22.119147+00:00"
+}

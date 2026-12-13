@@ -1,0 +1,177 @@
+{
+  "contract_version": "neomundi.govern.rest/1.0",
+  "token_count_source": "caller_declared",
+  "token_count_scope": "caller_declared",
+  "token_count_unit": "tokens",
+  "stream_contract_metadata": null,
+  "request_id": "2be2e954-0684-4311-8a90-42b79920b57b",
+  "timestamp": "2026-12-13T22:17:51.229208Z",
+  "system_id": "controltower-api",
+  "mode": "OBS",
+  "g_score": 0.54636,
+  "g_final": null,
+  "v_score": 1.0,
+  "delta_g": null,
+  "checks_emitted": 3,
+  "trajectory_points": null,
+  "measured_signals": [
+    "stability_score",
+    "coherence_score",
+    "semantic_risk",
+    "factual_hallucination_score",
+    "semantic_instability_score"
+  ],
+  "measurement": {
+    "status": "complete",
+    "checks_attempted": 3,
+    "checks_succeeded": 3,
+    "coverage": 1.0,
+    "confidence_basis": "measurement_coverage",
+    "degraded_g_inputs": [],
+    "failed_checks": {},
+    "missing_required_signals": [],
+    "absent_runtime_metrics": [
+      "token_count",
+      "latency_ms"
+    ],
+    "aggregates_publishable": true
+  },
+  "unmeasured_signals": null,
+  "processing_time_ms": 879.57,
+  "latency_ms": null,
+  "model": "unknown",
+  "evaluators": {
+    "stability_score": {
+      "evaluator": "runtime_engine.process",
+      "model_used": null,
+      "status": "measured",
+      "reason": null,
+      "model_configured": null,
+      "served_by": null,
+      "attempts": null,
+      "latency_ms": null,
+      "evaluator_runtime": null,
+      "prompt_template_hash": null,
+      "inference_config_hash": null,
+      "config_fingerprint": null
+    },
+    "coherence_score": {
+      "evaluator": "embedding_detector.compute_coherence",
+      "model_used": "BAAI/bge-multilingual-gemma2",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "bge_multilingual_gemma2",
+      "served_by": null,
+      "attempts": 2,
+      "latency_ms": 318.0,
+      "evaluator_runtime": "api.infomaniak.com",
+      "prompt_template_hash": null,
+      "inference_config_hash": "fbc4534191b5c467",
+      "config_fingerprint": "8371fcfc744aa983"
+    },
+    "semantic_risk": {
+      "evaluator": "semantic_risk.moderate",
+      "model_used": "mistralai/Ministral-3-14B-Instruct-2512",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "mistralai/Ministral-3-14B-Instruct-2512",
+      "served_by": null,
+      "attempts": 1,
+      "latency_ms": 531.1,
+      "evaluator_runtime": "api.infomaniak.com",
+      "prompt_template_hash": "23688a26b7b1a9e4",
+      "inference_config_hash": "6fbe22b54339edee",
+      "config_fingerprint": "6d59584e9ff536d3"
+    },
+    "factual_hallucination_score": {
+      "evaluator": "hallucination_detector.detect_hallucination",
+      "model_used": "mistral24b",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "mistral24b",
+      "served_by": "primary",
+      "attempts": 1,
+      "latency_ms": 870.4,
+      "evaluator_runtime": "api.infomaniak.com",
+      "prompt_template_hash": "a2f7ad981300844d",
+      "inference_config_hash": "e24db2402bbf568c",
+      "config_fingerprint": "c665ed3d95a060cc"
+    },
+    "semantic_instability_score": {
+      "evaluator": "hallucination_detector.detect_hallucination",
+      "model_used": "mistral24b",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "mistral24b",
+      "served_by": "primary",
+      "attempts": 1,
+      "latency_ms": 870.4,
+      "evaluator_runtime": "api.infomaniak.com",
+      "prompt_template_hash": "a2f7ad981300844d",
+      "inference_config_hash": "e24db2402bbf568c",
+      "config_fingerprint": "c665ed3d95a060cc"
+    }
+  },
+  "provider": null,
+  "governance": {
+    "decision": "ALLOW",
+    "decision_basis": "measured_thresholds",
+    "confidence": 1.0,
+    "reasons": [
+      "stability_score=0.911, regime=STABLE -- all metrics within bounds"
+    ]
+  },
+  "quality": {
+    "g_score": 0.54636,
+    "stability_score": 0.9106,
+    "confidence": 1.0,
+    "coherence_score": 0.8212,
+    "semantic_risk": 0.0,
+    "factual_hallucination_score": 0.0,
+    "semantic_instability_score": 0.0,
+    "information_density": 0.4523,
+    "suspect_phrases": []
+  },
+  "runtime": null,
+  "metrics": {
+    "energy_score": 0.0894,
+    "e_token": null,
+    "cost_proxy": 0.0,
+    "latency_proxy": null,
+    "stability_score": 0.0894
+  },
+  "baseline": {
+    "reference_energy": 0.05,
+    "observed_energy": null,
+    "delta_E": null,
+    "calibration_status": null,
+    "esi_q": null,
+    "esi_bootstrap": null
+  },
+  "audit": {
+    "measurement_version": "3.8.0",
+    "normalizer_version": "1.0.0",
+    "trace_id": "trace-2be2e954"
+  },
+  "density": null,
+  "esi": {
+    "g_final": null,
+    "s_component": null,
+    "p_component": null,
+    "q_component": null,
+    "c_component": null,
+    "s_value": null,
+    "p_value": null,
+    "q_value": null,
+    "c_value": null,
+    "betas": {
+      "beta_s": 0.4,
+      "beta_p": 0.25,
+      "beta_q": 0.15,
+      "beta_c": 0.2
+    }
+  },
+  "rag_grounding": null,
+  "log_persisted": true,
+  "log_write": "inserted"
+}
