@@ -32,9 +32,68 @@ Set `raw_metrics.token_count` and `raw_metrics.latency_ms` to the values your st
 
 ## Example response
 
-<!-- REAL_RESPONSE_EXAMPLE: to be filled from a live measurement -->
+A real measurement, made on 2026-12-13 with a trial key, for the prompt
+"What is the federal city of Switzerland?" and the response "Bern is the federal city of Switzerland."
+(no `raw_metrics` sent). Excerpt, values unchanged — full response in
+[`examples/first-measurement.json`](examples/first-measurement.json):
 
-Verify this record yourself, no key needed: `curl https://api.neomundi.io/v1/rgc/verify/<request_id>`
+```json
+{
+  "contract_version": "neomundi.govern.rest/1.0",
+  "request_id": "2be2e954-0684-4311-8a90-42b79920b57b",
+  "timestamp": "2026-12-13T22:17:51.229208Z",
+  "mode": "OBS",
+  "measured_signals": [
+    "stability_score", "coherence_score", "semantic_risk",
+    "factual_hallucination_score", "semantic_instability_score"
+  ],
+  "measurement": {
+    "status": "complete",
+    "checks_attempted": 3,
+    "checks_succeeded": 3,
+    "coverage": 1.0,
+    "absent_runtime_metrics": ["token_count", "latency_ms"]
+  },
+  "quality": {
+    "g_score": 0.54636,
+    "stability_score": 0.9106,
+    "coherence_score": 0.8212,
+    "semantic_risk": 0.0,
+    "factual_hallucination_score": 0.0,
+    "semantic_instability_score": 0.0
+  },
+  "governance": {
+    "decision": "ALLOW",
+    "decision_basis": "measured_thresholds",
+    "reasons": ["stability_score=0.911, regime=STABLE -- all metrics within bounds"]
+  }
+}
+```
+
+Each signal comes with its evaluator, model and configuration fingerprint under `evaluators`.
+Because no `token_count` or `latency_ms` was sent, they are listed in `absent_runtime_metrics` rather than filled in.
+
+Verify this record yourself, no key needed:
+
+```bash
+curl https://api.neomundi.io/v1/rgc/verify/2be2e954-0684-4311-8a90-42b79920b57b
+```
+
+```json
+{
+  "valid": true,
+  "verified_against": "stored_signed_payload",
+  "hash_algorithm": "sha256",
+  "key_id": "neomundi-rgc-2026-01",
+  "payload_hash": "3bb3be69a0eba473a9d093d4e1585fe7fcb3bfbd53cfd5cff01156ae8ae80970",
+  "payload_hash_match": true,
+  "signature_valid": true,
+  "measurement_version_at_emission": "3.8.0"
+}
+```
+
+The public route answers once the signed contract has been emitted (step 2 below).
+Full output: [`examples/first-verification.json`](examples/first-verification.json).
 
 ### What to keep
 
